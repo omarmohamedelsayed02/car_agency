@@ -1,7 +1,18 @@
-import type { NextConfig } from "next";
+// next.config.js
 
-const nextConfig: NextConfig = {
-  /* config options here */
+/** @type {import('next').NextConfig} */
+const nextConfig = {
+    // إعدادات خاصة بالصور
+    images: {
+        // قائمة بأسماء النطاقات (Hostnames) المسموح بتحميل الصور منها
+        remotePatterns: [
+            {
+                // اسم النطاق الذي يظهر في رسالة الخطأ
+                hostname: 'raw.githubusercontent.com', 
+            },
+        ],
+    },
+    // يمكن إضافة إعدادات أخرى هنا إذا لزم الأمر
 };
 
-export default nextConfig;
+module.exports = nextConfig;
